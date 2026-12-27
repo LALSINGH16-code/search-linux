@@ -1,4 +1,6 @@
+mod blocker;
 mod model;
+mod reader;
 mod ui;
 mod webview;
 

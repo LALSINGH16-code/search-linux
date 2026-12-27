@@ -12,49 +12,44 @@ pub const SHIELD_FILTER_ID: &str = "search-shield-v1";
 
 /// Built-in WebKit Content Blocking JSON ruleset blocking common ad & tracker domains
 /// and third-party ad requests.
+/// Note: WebKitGTK's content-blocker regex engine does not support `|` disjunctions,
+/// so each domain/path pattern is its own rule.
 pub const BLOCKER_RULES_JSON: &str = r#"[
-  {
-    "trigger": {
-      "url-filter": "^https?://([a-z0-9-]+\\.)?(doubleclick\\.net|googlesyndication\\.com|googleadservices\\.com|google-analytics\\.com|googletagmanager\\.com|googletagservices\\.com)/",
-      "load-type": ["third-party"]
-    },
-    "action": { "type": "block" }
-  },
-  {
-    "trigger": {
-      "url-filter": "^https?://([a-z0-9-]+\\.)?(adnxs\\.com|criteo\\.com|criteo\\.net|taboola\\.com|outbrain\\.com|pubmatic\\.com|rubiconproject\\.com|openx\\.net|casalemedia\\.com)/",
-      "load-type": ["third-party"]
-    },
-    "action": { "type": "block" }
-  },
-  {
-    "trigger": {
-      "url-filter": "^https?://([a-z0-9-]+\\.)?(scorecardresearch\\.com|quantserve\\.com|amazon-adsystem\\.com|moatads\\.com|adsrvr\\.org|demdex\\.net|krxd\\.net|bluekai\\.com)/",
-      "load-type": ["third-party"]
-    },
-    "action": { "type": "block" }
-  },
-  {
-    "trigger": {
-      "url-filter": "^https?://connect\\.facebook\\.net/.*/fbevents\\.js",
-      "load-type": ["third-party"]
-    },
-    "action": { "type": "block" }
-  },
-  {
-    "trigger": {
-      "url-filter": "^https?://([a-z0-9-]+\\.)?(hotjar\\.com|mixpanel\\.com|segment\\.io|segment\\.com|amplitude\\.com|fullstory\\.com)/",
-      "load-type": ["third-party"]
-    },
-    "action": { "type": "block" }
-  },
-  {
-    "trigger": {
-      "url-filter": "^https?://[^/]+/(ads|adserver|pagead|bannerads|popunder)/",
-      "load-type": ["third-party"]
-    },
-    "action": { "type": "block" }
-  }
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?doubleclick\\.net/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?googlesyndication\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?googleadservices\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?google-analytics\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?googletagmanager\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?googletagservices\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?adnxs\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?criteo\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?criteo\\.net/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?taboola\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?outbrain\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?pubmatic\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?rubiconproject\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?openx\\.net/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?casalemedia\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?scorecardresearch\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?quantserve\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?amazon-adsystem\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?moatads\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?adsrvr\\.org/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?demdex\\.net/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?krxd\\.net/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?bluekai\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://connect\\.facebook\\.net/.*/fbevents\\.js", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?hotjar\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?mixpanel\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?segment\\.io/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?segment\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?amplitude\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://([^/]+\\.)?fullstory\\.com/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://[^/]+/ads/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://[^/]+/adserver/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://[^/]+/pagead/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://[^/]+/bannerads/", "load-type": ["third-party"] }, "action": { "type": "block" } },
+  { "trigger": { "url-filter": "^https?://[^/]+/popunder/", "load-type": ["third-party"] }, "action": { "type": "block" } }
 ]"#;
 
 /// Manages compilation, caching, and per-WebView application of the built-in WebKit content blocker.
@@ -324,7 +319,12 @@ mod tests {
         let arr = parsed.as_array().expect("top-level JSON array");
         assert!(!arr.is_empty());
         for rule in arr {
-            assert!(rule.get("trigger").and_then(|t| t.get("url-filter")).is_some());
+            let filter = rule
+                .get("trigger")
+                .and_then(|t| t.get("url-filter"))
+                .and_then(|v| v.as_str())
+                .expect("url-filter string");
+            assert!(!filter.contains('|'), "WebKit content blocker rejects | disjunctions: {filter}");
             assert!(rule.get("action").and_then(|a| a.get("type")).is_some());
         }
     }

@@ -1,143 +1,684 @@
+/* Search — GTK4 Stylesheet
+ * Palette derived directly from Search/Sources/Search/Design.swift
+ * Light: frame #f4f4f4, ground #ffffff, ink #171717, muted #8c8c8c
+ * Dark:  frame #131313, ground #1c1c1c, ink #ededed, muted #949494
+ */
+
+/* ── Window & Frame ──────────────────────────────────────────────────────── */
+
 window.search-window {
-    background-color: #f4f4f2;
-    color: #1c1c1e;
+    background-color: #f4f4f4;
+    color: #171717;
 }
 
 window.search-window.dark {
-    background-color: #141416;
-    color: #ececef;
+    background-color: #131313;
+    color: #ededed;
 }
 
+/* ── Page Card & Stage ───────────────────────────────────────────────────── */
+
+.frame-stage {
+    background-color: transparent;
+}
+
+.web-card {
+    margin: 6px 6px 6px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    background-color: #ffffff;
+}
+
+.dark .web-card {
+    border-color: rgba(255, 255, 255, 0.10);
+    background-color: #1c1c1c;
+}
+
+.sidebar-right .web-card {
+    margin: 6px 0 6px 6px;
+}
+
+.sidebar-folded .web-card {
+    margin: 6px;
+}
+
+.web-stage {
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.dark .web-stage {
+    background-color: #1c1c1c;
+}
+
+.empty-state {
+    background-color: transparent;
+    padding: 24px;
+}
+
+.empty-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #8c8c8c;
+}
+
+.dark .empty-title {
+    color: #949494;
+}
+
+/* ── Split View Panes ────────────────────────────────────────────────────── */
+
+.split-pane {
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    background-color: #ffffff;
+    transition: border-color 120ms ease-out;
+}
+
+.dark .split-pane {
+    border-color: rgba(255, 255, 255, 0.10);
+    background-color: #1c1c1c;
+}
+
+.split-pane.active {
+    border: 1.5px solid #3584e4;
+}
+
+.dark .split-pane.active {
+    border: 1.5px solid #3584e4;
+}
+
+/* ── Sidebar & Top Strip ─────────────────────────────────────────────────── */
+
 .sidebar {
-    background-color: #f0f0ed;
-    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: transparent;
     padding: 8px;
 }
 
-.dark .sidebar {
-    background-color: #19191c;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+.sidebar-header {
+    padding: 0 2px 4px 2px;
 }
 
 .top-strip {
-    background-color: #f0f0ed;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: #f4f4f4;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
     padding: 6px 8px;
 }
 
 .dark .top-strip {
-    background-color: #19191c;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #131313;
+    border-bottom-color: rgba(255, 255, 255, 0.10);
 }
 
-.omnibox {
-    border-radius: 8px;
-    padding: 5px 10px;
-    background-color: rgba(0, 0, 0, 0.05);
-    border: 1px solid transparent;
-    font-size: 13px;
-}
-
-.omnibox:focus {
-    background-color: #ffffff;
-    border-color: rgba(0, 0, 0, 0.22);
-}
-
-.dark .omnibox {
-    background-color: rgba(255, 255, 255, 0.07);
-    color: #f2f2f5;
-}
-
-.dark .omnibox:focus {
-    background-color: #232328;
-    border-color: rgba(255, 255, 255, 0.24);
-}
+/* ── Compact Symbolic Action Buttons ─────────────────────────────────────── */
 
 .nav-btn {
     min-width: 28px;
     min-height: 28px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: transparent;
+    padding: 4px;
+    border-radius: 7px;
+    background-color: transparent;
     border: none;
-    color: inherit;
+    color: #171717;
+    -gtk-icon-size: 16px;
+    transition: background-color 100ms ease-out;
+}
+
+.dark .nav-btn {
+    color: #ededed;
 }
 
 .nav-btn:hover {
-    background-color: rgba(0, 0, 0, 0.06);
+    background-color: rgba(0, 0, 0, 0.035);
 }
 
 .dark .nav-btn:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.045);
+}
+
+.nav-btn:active,
+.nav-btn.active {
+    background-color: rgba(0, 0, 0, 0.063);
+}
+
+.dark .nav-btn:active,
+.dark .nav-btn.active {
+    background-color: rgba(255, 255, 255, 0.073);
+}
+
+.nav-btn:disabled {
+    opacity: 0.35;
+}
+
+.nav-btn:focus-visible {
+    outline: 2px solid #3584e4;
+    outline-offset: -2px;
+}
+
+/* ── Site Card / Omnibox ─────────────────────────────────────────────────── */
+
+.omnibox-pill {
+    border-radius: 8px;
+    padding: 2px 6px;
+    min-height: 30px;
+    background-color: rgba(0, 0, 0, 0.04);
+    border: 1px solid transparent;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.dark .omnibox-pill {
+    background-color: rgba(255, 255, 255, 0.055);
+}
+
+.omnibox-pill:hover {
+    background-color: rgba(0, 0, 0, 0.055);
+}
+
+.dark .omnibox-pill:hover {
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+.omnibox-pill:focus-within {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+.dark .omnibox-pill:focus-within {
+    background-color: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.20);
+}
+
+entry.omnibox {
+    border-radius: 8px;
+    padding: 5px 10px;
+    min-height: 30px;
+    background-color: rgba(0, 0, 0, 0.04);
+    border: 1px solid transparent;
+    color: #171717;
+    font-size: 13px;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+entry.omnibox:hover {
+    background-color: rgba(0, 0, 0, 0.055);
+}
+
+entry.omnibox:focus {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.18);
+    outline: none;
+}
+
+.dark entry.omnibox {
+    background-color: rgba(255, 255, 255, 0.055);
+    color: #ededed;
+}
+
+.dark entry.omnibox:hover {
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+.dark entry.omnibox:focus {
+    background-color: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.20);
+}
+
+.omnibox-pill entry.omnibox {
+    background-color: transparent;
+    border: none;
+    padding: 3px 4px;
+    min-height: 24px;
+}
+
+.omnibox-pill entry.omnibox:hover,
+.omnibox-pill entry.omnibox:focus {
+    background-color: transparent;
+    border: none;
+}
+
+.shield-badge {
+    min-width: 22px;
+    min-height: 22px;
+    padding: 2px;
+    border-radius: 5px;
+    background-color: transparent;
+    border: none;
+    color: #8c8c8c;
+    -gtk-icon-size: 14px;
+}
+
+.dark .shield-badge {
+    color: #949494;
+}
+
+.shield-badge.safe {
+    color: #14803d;
+}
+
+.dark .shield-badge.safe {
+    color: #4ade80;
+}
+
+.shield-badge.unsafe {
+    color: #b5540a;
+}
+
+.dark .shield-badge.unsafe {
+    color: #fbbf24;
+}
+
+.curtain-active {
+    min-height: 20px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.063);
+    color: #171717;
+    font-size: 11px;
+    font-weight: 600;
+    -gtk-icon-size: 12px;
+}
+
+.dark .curtain-active {
+    background-color: rgba(255, 255, 255, 0.073);
+    color: #ededed;
+}
+
+/* ── Load Progress Bar ───────────────────────────────────────────────────── */
+
+.load-bar trough {
+    min-height: 2px;
+    background-color: transparent;
+    border: none;
+}
+
+.load-bar progress {
+    min-height: 2px;
+    border-radius: 1px;
+    background-color: #3584e4;
+}
+
+/* ── Pinned Grid Tiles ───────────────────────────────────────────────────── */
+
+.pin-grid {
+    padding: 2px 0 6px 0;
+}
+
+.pin-tile {
+    min-height: 44px;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.04);
+    border: 1px solid transparent;
+    color: #171717;
+    -gtk-icon-size: 16px;
+    transition: background-color 100ms ease-out, border-color 100ms ease-out;
+}
+
+.dark .pin-tile {
+    background-color: rgba(255, 255, 255, 0.055);
+    color: #ededed;
+}
+
+.pin-tile:hover {
+    background-color: rgba(0, 0, 0, 0.063);
+}
+
+.dark .pin-tile:hover {
+    background-color: rgba(255, 255, 255, 0.073);
+}
+
+.pin-tile.active {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.09);
+}
+
+.dark .pin-tile.active {
+    background-color: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+.pin-tile:focus-visible {
+    outline: 2px solid #3584e4;
+    outline-offset: -2px;
+}
+
+.pin-title {
+    font-size: 11px;
+    color: #8c8c8c;
+}
+
+.dark .pin-title {
+    color: #949494;
+}
+
+/* ── Tab List & Rows ─────────────────────────────────────────────────────── */
+
+listview.tab-list {
+    background-color: transparent;
+}
+
+listview.tab-list > row {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+listview.tab-list > row:hover,
+listview.tab-list > row:selected {
+    background-color: transparent;
 }
 
 .tab-row {
     padding: 6px 8px;
     border-radius: 7px;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
+    background-color: transparent;
+    color: #171717;
+    transition: background-color 100ms ease-out;
+}
+
+.dark .tab-row {
+    color: #ededed;
+}
+
+.tab-row:hover {
+    background-color: rgba(0, 0, 0, 0.035);
+}
+
+.dark .tab-row:hover {
+    background-color: rgba(255, 255, 255, 0.045);
 }
 
 .tab-row.active {
-    background-color: rgba(0, 0, 0, 0.08);
-    font-weight: 600;
+    background-color: rgba(0, 0, 0, 0.063);
+    font-weight: 500;
 }
 
 .dark .tab-row.active {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.073);
 }
 
 .tab-row.private {
-    border-left: 2px solid #8a63d2;
+    border-left: 2px solid #8c8c8c;
+}
+
+.dark .tab-row.private {
+    border-left-color: #949494;
+}
+
+.tab-row:focus-visible {
+    outline: 2px solid #3584e4;
+    outline-offset: -2px;
+}
+
+.tab-favicon {
+    -gtk-icon-size: 16px;
+    color: #8c8c8c;
+}
+
+.dark .tab-favicon {
+    color: #949494;
 }
 
 .tab-title {
     font-size: 13px;
 }
 
+.tab-host {
+    font-size: 11px;
+    color: #8c8c8c;
+}
+
+.dark .tab-host {
+    color: #949494;
+}
+
 .tab-close {
     min-width: 20px;
     min-height: 20px;
-    padding: 0;
-    border-radius: 4px;
-    background: transparent;
+    padding: 2px;
+    border-radius: 5px;
+    background-color: transparent;
     border: none;
+    color: #8c8c8c;
     opacity: 0.55;
+    -gtk-icon-size: 12px;
+    transition: opacity 100ms ease-out, background-color 100ms ease-out;
+}
+
+.dark .tab-close {
+    color: #949494;
 }
 
 .tab-close:hover {
     opacity: 1.0;
-    background-color: rgba(0, 0, 0, 0.1);
+    color: #171717;
+    background-color: rgba(0, 0, 0, 0.063);
 }
 
 .dark .tab-close:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    color: #ededed;
+    background-color: rgba(255, 255, 255, 0.073);
 }
 
-.web-stage {
+.tab-close:focus-visible {
+    opacity: 1.0;
+    outline: 2px solid #3584e4;
+    outline-offset: -2px;
+}
+
+/* ── Bottom Spaces Bar ───────────────────────────────────────────────────── */
+
+.sidebar-footer {
+    padding-top: 6px;
+    border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.dark .sidebar-footer {
+    border-top-color: rgba(255, 255, 255, 0.10);
+}
+
+.spaces-bar {
+    padding: 2px 0;
+}
+
+.space-pill {
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background-color: transparent;
+    border: none;
+    color: #8c8c8c;
+    font-size: 12px;
+    font-weight: 500;
+    -gtk-icon-size: 14px;
+    transition: background-color 100ms ease-out, color 100ms ease-out;
+}
+
+.dark .space-pill {
+    color: #949494;
+}
+
+.space-pill:hover {
+    background-color: rgba(0, 0, 0, 0.035);
+    color: #171717;
+}
+
+.dark .space-pill:hover {
+    background-color: rgba(255, 255, 255, 0.045);
+    color: #ededed;
+}
+
+.space-pill.active {
+    background-color: rgba(0, 0, 0, 0.063);
+    color: #171717;
+    font-weight: 600;
+}
+
+.dark .space-pill.active {
+    background-color: rgba(255, 255, 255, 0.073);
+    color: #ededed;
+}
+
+.space-pill:focus-visible {
+    outline: 2px solid #3584e4;
+    outline-offset: -2px;
+}
+
+/* ── Floating Command Bar (Ctrl+K / Ctrl+Y) ──────────────────────────────── */
+
+.command-backdrop {
+    background-color: rgba(0, 0, 0, 0.24);
+}
+
+.dark .command-backdrop {
+    background-color: rgba(0, 0, 0, 0.48);
+}
+
+.command-palette {
     background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+    padding: 8px;
 }
 
-.dark .web-stage {
-    background-color: #111113;
+.dark .command-palette {
+    background-color: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
 }
+
+entry.command-input {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 0;
+    padding: 8px 10px 10px 10px;
+    font-size: 15px;
+    color: #171717;
+}
+
+entry.command-input:focus {
+    outline: none;
+}
+
+.dark entry.command-input {
+    border-bottom-color: rgba(255, 255, 255, 0.10);
+    color: #ededed;
+}
+
+listview.command-list {
+    background-color: transparent;
+    padding-top: 6px;
+}
+
+listview.command-list > row {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+listview.command-list > row:hover,
+listview.command-list > row:selected {
+    background-color: transparent;
+}
+
+.command-row {
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    background-color: transparent;
+    color: #171717;
+    transition: background-color 80ms ease-out;
+}
+
+.dark .command-row {
+    color: #ededed;
+}
+
+.command-row:hover {
+    background-color: rgba(0, 0, 0, 0.035);
+}
+
+.dark .command-row:hover {
+    background-color: rgba(255, 255, 255, 0.045);
+}
+
+.command-row.selected {
+    background-color: rgba(0, 0, 0, 0.063);
+}
+
+.dark .command-row.selected {
+    background-color: rgba(255, 255, 255, 0.073);
+}
+
+.command-row:focus-visible {
+    outline: 2px solid #3584e4;
+    outline-offset: -2px;
+}
+
+.command-title {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.command-subtitle {
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.dark .command-subtitle {
+    color: #949494;
+}
+
+.command-shortcut {
+    font-size: 11px;
+    color: #8c8c8c;
+    background-color: rgba(0, 0, 0, 0.04);
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+.dark .command-shortcut {
+    color: #949494;
+    background-color: rgba(255, 255, 255, 0.055);
+}
+
+/* ── Find Bar (Ctrl+F) ───────────────────────────────────────────────────── */
 
 .find-bar {
     padding: 6px 10px;
-    background-color: #f0f0ed;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: #f4f4f4;
+    border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 
 .dark .find-bar {
-    background-color: #19191c;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #131313;
+    border-top-color: rgba(255, 255, 255, 0.10);
 }
 
-.load-bar trough {
-    min-height: 2px;
-    background: transparent;
+entry.find-entry {
+    border-radius: 7px;
+    padding: 4px 8px;
+    min-height: 26px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    color: #171717;
+    font-size: 13px;
 }
 
-.load-bar progress {
-    min-height: 2px;
-    background-color: #3584e4;
+entry.find-entry:focus {
+    border-color: rgba(0, 0, 0, 0.22);
+    outline: none;
+}
+
+.dark entry.find-entry {
+    background-color: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.10);
+    color: #ededed;
+}
+
+.dark entry.find-entry:focus {
+    border-color: rgba(255, 255, 255, 0.22);
 }

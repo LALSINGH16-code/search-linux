@@ -1,0 +1,143 @@
+window.search-window {
+    background-color: #f4f4f2;
+    color: #1c1c1e;
+}
+
+window.search-window.dark {
+    background-color: #141416;
+    color: #ececef;
+}
+
+.sidebar {
+    background-color: #f0f0ed;
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 8px;
+}
+
+.dark .sidebar {
+    background-color: #19191c;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-strip {
+    background-color: #f0f0ed;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 6px 8px;
+}
+
+.dark .top-strip {
+    background-color: #19191c;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.omnibox {
+    border-radius: 8px;
+    padding: 5px 10px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border: 1px solid transparent;
+    font-size: 13px;
+}
+
+.omnibox:focus {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.22);
+}
+
+.dark .omnibox {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #f2f2f5;
+}
+
+.dark .omnibox:focus {
+    background-color: #232328;
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.nav-btn {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    color: inherit;
+}
+
+.nav-btn:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.dark .nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.tab-row {
+    padding: 6px 8px;
+    border-radius: 7px;
+    margin-bottom: 2px;
+}
+
+.tab-row.active {
+    background-color: rgba(0, 0, 0, 0.08);
+    font-weight: 600;
+}
+
+.dark .tab-row.active {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.tab-row.private {
+    border-left: 2px solid #8a63d2;
+}
+
+.tab-title {
+    font-size: 13px;
+}
+
+.tab-close {
+    min-width: 20px;
+    min-height: 20px;
+    padding: 0;
+    border-radius: 4px;
+    background: transparent;
+    border: none;
+    opacity: 0.55;
+}
+
+.tab-close:hover {
+    opacity: 1.0;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark .tab-close:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.web-stage {
+    background-color: #ffffff;
+}
+
+.dark .web-stage {
+    background-color: #111113;
+}
+
+.find-bar {
+    padding: 6px 10px;
+    background-color: #f0f0ed;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dark .find-bar {
+    background-color: #19191c;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.load-bar trough {
+    min-height: 2px;
+    background: transparent;
+}
+
+.load-bar progress {
+    min-height: 2px;
+    background-color: #3584e4;
+}
